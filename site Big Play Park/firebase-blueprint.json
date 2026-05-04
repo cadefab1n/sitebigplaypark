@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "Represents a party reservation request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "clientId": { "type": "string" },
+        "childName": { "type": "string" },
+        "childAge": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" },
+        "timeSlot": { "type": "string" },
+        "packageId": { "type": "string" },
+        "guestCount": { "type": "number" },
+        "theme": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] },
+        "totalPrice": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["childName", "date", "packageId", "whatsapp", "status"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Represents a contact request or marketing lead.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "contacted", "negotiating", "converted", "lost"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "whatsapp", "status"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Extended information for authenticated users.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "client"] }
+      },
+      "required": ["uid", "role"]
+    }
+  },
+  "firestore": {
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Collection of party reservations."
+    },
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Collection of sales leads."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Profiles of registered users."
+    }
+  }
+}
